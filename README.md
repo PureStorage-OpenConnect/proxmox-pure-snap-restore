@@ -134,7 +134,7 @@ sequenceDiagram
     J->>SSH: rescan-scsi-bus + multipath -r
     J->>SSH: find PV by WWN → /dev/mapper/... or /dev/nvme...
     J->>SSH: vgimportclone → pxrestore_XXXX VG
-    J->>SSH: vgchange -ay; lvs --reportformat json
+    J->>SSH: vgchange -ay; lvs (JSON report)
 
     alt options.force_host_copy OR cross-array
         J->>SSH: lvcreate -L <bytes>B + qemu-img convert -W -m 8 (O_DIRECT)
@@ -158,8 +158,6 @@ sequenceDiagram
     J->>SSH: rescan, drop stale LUN
     J->>DB: RestoreJob.status = success (or failed + error)
 ```
-
-In prose:
 
 1. **Stage.** Pure API `post_volumes(..., source=<snapshot>)` creates a
    metadata-only clone `pxrestore-<tag>`. The temp volume is then connected to
