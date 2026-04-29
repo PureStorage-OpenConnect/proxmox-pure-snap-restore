@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proxmox + Pure Snap Restore</title>
+    <script>
+      // Apply the persisted theme before React mounts so the first paint
+      // matches the final palette (no light-to-dark flash on reload).
+      (function () {
+        try {
+          var s = localStorage.getItem("pps.theme");
+          var dark;
+          if (s === "dark") dark = true;
+          else if (s === "light") dark = false;
+          else dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

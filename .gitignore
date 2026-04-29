@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+*.log
+
+# Env / secrets
+.env
+.env.local
+*.key
+*.pem
+*.crt
+data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Archives / scratch
+*.tar.gz
+deploy/_*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Build
+build/
+coverage/

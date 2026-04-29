@@ -1,0 +1,42 @@
+# Production compose file for Proxmox + Pure Snap Restore.
+#
+# Pull-based: images are pulled from GHCR rather than built locally, so
+# the host needs neither the source tree nor a build toolchain. Pin the
+# tag explicitly via PPS_IMAGE_TAG (default "latest") -- the recommended
+# pattern is to set it to a specific git tag (e.g. "v0.2.1") so upgrades
+# are intentional and rollbacks are a one-line tag flip.
+#
+# Usage on the Proxmox host:
+#   export PPS_IMAGE_TAG=v0.2.1            # or "latest", or "main"
+#   docker compose -f docker-compose.prod.yml pull
+#   docker compose -f docker-compose.prod.yml up -d
+
+services:
+  backend:
+    image: ${PPS_BACKEND_IMAGE:-ghcr.io/purestorage-openconnect/proxmox-pure-snap-restore-backend}:${PPS_IMAGE_TAG:-latest}
+    container_name: pps-backend
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      APP_FRONTEND_CONTAINER: pps-frontend
+      APP_TLS_CERT_DIR: /data/certs
+    # Backend port is intentionally not published; only the frontend
+    # nginx (which proxies /api/) is reachable from outside the docker
+    # network. Uncomment to expose it directly for debugging.
+    # ports:
+    #   - "8000:8000"
+
+  frontend:
+    image: ${PPS_FRONTEND_IMAGE:-ghcr.io/purestorage-openconnect/proxmox-pure-snap-restore-frontend}:${PPS_IMAGE_TAG:-latest}
+    container_name: pps-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    volumes:
+      - ./data/certs:/data/certs
+    ports:
+      - "${PPS_HTTP_PORT:-8080}:80"
+      - "${PPS_HTTPS_PORT:-8443}:443"

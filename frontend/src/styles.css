@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+
+@layer base {
+  body { @apply bg-slate-100 text-slate-900 antialiased; }
+  html.dark body { @apply bg-slate-950 text-slate-100; }
+}
+
+@layer components {
+  .card { @apply bg-white border border-slate-200 rounded p-4
+                dark:bg-slate-900 dark:border-slate-800; }
+
+  .btn { @apply inline-flex items-center px-3 py-1.5 rounded bg-brand
+                hover:bg-brand-dark text-white text-sm
+                disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-outline { @apply inline-flex items-center px-3 py-1.5 rounded
+                        border border-slate-300 hover:bg-slate-100
+                        text-slate-700 text-sm
+                        dark:border-slate-700 dark:hover:bg-slate-800
+                        dark:text-slate-200
+                        disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-danger { @apply inline-flex items-center px-3 py-1.5 rounded
+                       bg-red-600 hover:bg-red-700 text-white text-sm
+                       disabled:opacity-50 disabled:cursor-not-allowed; }
+
+  .input { @apply w-full px-2 py-1.5 rounded bg-white border border-slate-300
+                  text-sm text-slate-900 placeholder:text-slate-400
+                  focus:outline-none focus:border-brand
+                  dark:bg-slate-900 dark:border-slate-700
+                  dark:text-slate-100 dark:placeholder:text-slate-500; }
+  .label { @apply block text-xs uppercase tracking-wide mb-1
+                  text-slate-500 dark:text-slate-400; }
+
+  .pill { @apply inline-block px-2 py-0.5 text-[10px] uppercase rounded
+                 bg-slate-200 text-slate-700
+                 dark:bg-slate-800 dark:text-slate-300; }
+  .pill-warn { @apply bg-amber-100 text-amber-800
+                      dark:bg-amber-900/40 dark:text-amber-200; }
+  .pill-ok   { @apply bg-emerald-100 text-emerald-800
+                      dark:bg-emerald-900/40 dark:text-emerald-200; }
+  .pill-err  { @apply bg-red-100 text-red-800
+                      dark:bg-red-900/40 dark:text-red-200; }
+
+  .tree-row { @apply flex items-center gap-2 py-1 px-2 rounded cursor-pointer
+                     hover:bg-slate-200/70 dark:hover:bg-slate-800/60; }
+
+  .text-strong { @apply text-slate-900 dark:text-slate-100; }
+  .text-muted  { @apply text-slate-600 dark:text-slate-400; }
+  .text-subtle { @apply text-slate-500 dark:text-slate-500; }
+  .text-warn   { @apply text-amber-700 dark:text-amber-300; }
+  .text-err    { @apply text-red-600 dark:text-red-400; }
+  .text-ok     { @apply text-emerald-700 dark:text-emerald-300; }
+
+  .border-default { @apply border-slate-200 dark:border-slate-800; }
+  .border-strong  { @apply border-slate-300 dark:border-slate-700; }
+  .surface   { @apply bg-white dark:bg-slate-900; }
+  .surface-2 { @apply bg-slate-100 dark:bg-slate-800; }
+
+  .log-pane { @apply bg-slate-950 text-slate-100 border border-slate-800; }
+
+  .nav-link { @apply px-3 py-1.5 rounded text-sm
+                     text-slate-600 hover:bg-slate-200
+                     dark:text-slate-300 dark:hover:bg-slate-800; }
+  .nav-link-active { @apply bg-brand text-white hover:bg-brand dark:hover:bg-brand; }
+}
