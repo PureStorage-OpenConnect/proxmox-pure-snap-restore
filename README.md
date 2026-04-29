@@ -113,49 +113,45 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     autonumber
-    participant U as Operator (UI)
+    participant U as Operator UI
     participant API as FastAPI /api/restore
     participant DB as SQLite
-    participant J as Job runner (asyncio)
+    participant J as Job runner asyncio
     participant PX as Proxmox API
-    participant SSH as Proxmox node (ssh)
+    participant SSH as Proxmox node ssh
     participant PU as Pure FlashArray
-
-    U->>API: POST /api/restore (kind, vmid, snapshot)
+    U->>API: POST /api/restore kind vmid snapshot
     API->>DB: load sightings + storage mappings
-    API->>PU: list snapshots (validate created_at)
+    API->>PU: list snapshots and validate created_at
     API-->>U: 409 if snapshot predates any disk
-    API->>DB: insert RestoreJob (pending)
-    API-->>U: 201 { job_id }
-    API->>J: asyncio.create_task(_run_job)
-
-    J->>PU: copy snapshot → temp volume "pxrestore-XXXX"
-    J->>PU: connect temp vol to host group (or matched per-node host)
-    J->>SSH: rescan-scsi-bus + multipath -r
-    J->>SSH: find PV by WWN → /dev/mapper/... or /dev/nvme...
-    J->>SSH: vgimportclone → pxrestore_XXXX VG
+    API->>DB: insert RestoreJob pending
+    API-->>U: 201 returning job_id
+    API->>J: asyncio.create_task _run_job
+    J->>PU: copy snapshot to temp volume pxrestore-XXXX
+    J->>PU: connect temp vol to host group or matched per-node host
+    J->>SSH: rescan-scsi-bus and multipath -r
+    J->>SSH: find PV by WWN under /dev/mapper or /dev/nvme
+    J->>SSH: vgimportclone to pxrestore_XXXX VG
     J->>SSH: vgchange -ay then list LVs as JSON
     alt options.force_host_copy OR cross-array
-        J->>SSH: lvcreate -L <bytes>B + qemu-img convert -W -m 8 (O_DIRECT)
+        J->>SSH: lvcreate then qemu-img convert with O_DIRECT
     else native offload
-        J->>SSH: lvm-xcopy src → dst (array offload)
-        Note over SSH: SCSI/FC: EXTENDED COPY<br/>NVMe-TCP: NVMe Copy F2h (TP4130)
+        J->>SSH: lvm-xcopy src to dst array offload
+        Note over SSH: SCSI/FC EXTENDED COPY<br/>NVMe-TCP NVMe Copy F2h TP4130
         opt NVMe controller lacks cross-namespace Copy
-            J->>SSH: fallback: lvcreate -L <bytes>B + qemu-img convert
+            J->>SSH: fallback lvcreate then qemu-img convert
         end
     end
-
     opt new_vm flow
-        J->>PX: allocate new VMID + disks, replicate config
+        J->>PX: allocate new VMID and disks replicate config
     end
     opt overwrite flow
         J->>PX: stop source VM
     end
-
-    J->>SSH: vgchange -an pxrestore_XXXX; vgremove -f
-    J->>PU: disconnect + delete temp volume
-    J->>SSH: rescan, drop stale LUN
-    J->>DB: RestoreJob.status = success (or failed + error)
+    J->>SSH: vgchange -an pxrestore_XXXX then vgremove -f
+    J->>PU: disconnect and delete temp volume
+    J->>SSH: rescan and drop stale LUN
+    J->>DB: RestoreJob.status success or failed plus error
 ```
 
 1. **Stage.** Pure API `post_volumes(..., source=<snapshot>)` creates a
