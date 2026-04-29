@@ -134,8 +134,7 @@ sequenceDiagram
     J->>SSH: rescan-scsi-bus + multipath -r
     J->>SSH: find PV by WWN → /dev/mapper/... or /dev/nvme...
     J->>SSH: vgimportclone → pxrestore_XXXX VG
-    J->>SSH: vgchange -ay; lvs (JSON report)
-
+    J->>SSH: vgchange -ay then list LVs as JSON
     alt options.force_host_copy OR cross-array
         J->>SSH: lvcreate -L <bytes>B + qemu-img convert -W -m 8 (O_DIRECT)
     else native offload
