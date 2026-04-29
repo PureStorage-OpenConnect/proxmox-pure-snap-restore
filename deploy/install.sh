@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
-# One-shot bootstrap for a fresh Proxmox/Debian host. Pulls images from
-# GHCR rather than building, so the host needs only docker.
+# One-shot bootstrap for a fresh Linux container host. Pulls images
+# from GHCR rather than building, so the host needs only docker.
+#
+# Run this on a separate Linux box (VM, LXC, bare metal, etc.) that
+# can reach your Proxmox cluster(s) and Pure FlashArray management
+# interfaces -- NOT on a Proxmox node itself.
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/PureStorage-OpenConnect/proxmox-pure-snap-restore/main/deploy/install.sh \

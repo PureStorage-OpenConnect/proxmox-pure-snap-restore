@@ -287,16 +287,23 @@ On Proxmox:
 
 ## Deployment
 
-Two supported flows. The first is the recommended one for production
-hosts; the second is for local development or air-gapped sites.
+The app runs entirely in containers and reaches Proxmox over the API
+(:8006) and SSH (:22), the application must be able to reach both your
+Proxmox cluster(s) and your Pure FlashArray management interfaces. Deploy
+the application on a separate Linux machine that
+can run Docker and has network access to both your Proxmox cluster(s)
+and your Pure FlashArray management interfaces.
+
+Two supported flows. The first is the recommended one for production;
+the second is for local development or air-gapped sites.
 
 ### Recommended: pull pre-built images from GHCR
 
 Images are published to GitHub Container Registry by the `Release`
 workflow on every push to `main` and on every `vX.Y.Z` git tag. The
-production host needs only Docker — no source tree, no build toolchain.
+container host needs only Docker — no source tree, no build toolchain.
 
-One-shot install on a fresh Debian / Proxmox host (run as root):
+One-shot install on a fresh Linux container host (run as root):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/PureStorage-OpenConnect/proxmox-pure-snap-restore/main/deploy/install.sh \
@@ -426,8 +433,8 @@ make frontend-build       # vite build in a node:20 container
 make build TAG=dev        # build both runtime images locally
 make push TAG=dev REGISTRY=ghcr.io/alice
 make up / make down       # docker compose up -d / down (dev compose)
-make deploy-remote REMOTE_HOST=root@pve1.example.com
-make upgrade-remote REMOTE_HOST=root@pve1.example.com
+make deploy-remote REMOTE_HOST=root@docker-host.example.com
+make upgrade-remote REMOTE_HOST=root@docker-host.example.com
 ```
 
 ## REST API (summary)

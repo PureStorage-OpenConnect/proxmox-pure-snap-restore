@@ -9,9 +9,10 @@ BACKEND_IMAGE  ?= $(REGISTRY)/proxmox-pure-snap-restore-backend
 FRONTEND_IMAGE ?= $(REGISTRY)/proxmox-pure-snap-restore-frontend
 TAG ?= dev
 
-# Remote host for `make deploy-remote`. Override per environment, e.g.:
-#   make deploy-remote REMOTE_HOST=root@pve1.example.com
-REMOTE_HOST ?= root@proxmox.example.com
+# Remote container host for `make deploy-remote`. This is the box that
+# runs the docker stack (NOT a Proxmox node). Override per environment:
+#   make deploy-remote REMOTE_HOST=root@docker-host.example.com
+REMOTE_HOST ?= root@docker-host.example.com
 REMOTE_DIR  ?= /opt/proxmox-pure-snap-restore
 
 .PHONY: help test test-backend lint frontend-build \

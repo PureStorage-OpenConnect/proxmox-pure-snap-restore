@@ -6,7 +6,8 @@
 # pattern is to set it to a specific git tag (e.g. "v0.2.1") so upgrades
 # are intentional and rollbacks are a one-line tag flip.
 #
-# Usage on the Proxmox host:
+# Usage on the container host (run on a separate Linux box, NOT a
+# Proxmox node):
 #   export PPS_IMAGE_TAG=v0.2.1            # or "latest", or "main"
 #   docker compose -f docker-compose.prod.yml pull
 #   docker compose -f docker-compose.prod.yml up -d
